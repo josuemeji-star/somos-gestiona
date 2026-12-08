@@ -84,7 +84,7 @@ const dinero = n => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 const marcar = el => { el.classList.add("tick"); setTimeout(() => el.classList.remove("tick"), 700); };
 
 // Lista de soluciones: avanza sola y se detiene mientras alguien la explora
-const SVC_SEG = 15;   // segundos que se muestra cada solución
+const SVC_SEG = 5;   // segundos que se muestra cada solución
 const svcs = $$(".svc"), exp = $(".exp"); let svcI = 0, svcT = 0, svcVisible = false, svcMano = false;
 exp.style.setProperty("--svct", SVC_SEG + "s");
 const svcVer = i => {
