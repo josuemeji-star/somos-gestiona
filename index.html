@@ -461,7 +461,7 @@
       <p class="lead" style="margin-bottom:26px">Respondemos con una propuesta inicial y, si quieres, una demo en vivo.</p>
       <div class="ways">
         <a class="way" data-link="whatsapp" target="_blank" rel="noopener"><span class="ico">💬</span><div><b>WhatsApp</b><small>Escríbenos directo</small></div></a>
-        <a class="way" data-link="demo" target="_blank" rel="noopener"><span class="ico">🗓️</span><div><b>Agendar una demo</b><small>Llamada de 30 minutos</small></div></a>
+        <a class="way" data-link="demo" target="_blank" rel="noopener"><span class="ico">🗓️</span><div><b>Agendar una demo</b><small>La coordinamos por WhatsApp</small></div></a>
         <a class="way" data-link="email"><span class="ico">✉️</span><div><b>Correo</b><small data-text="email"></small></div></a>
         <a class="way" data-link="tel"><span class="ico">📞</span><div><b>Teléfono</b><small data-text="tel"></small></div></a>
       </div>
@@ -524,7 +524,7 @@ const CONFIG = {
   whatsapp: "50672720713",              // número con código de país, solo dígitos
   email: "info@somosgestiona.com",
   telefono: "+506 7272 0713",
-  demoUrl: "#contacto",                 // enlace de tu calendario (Calendly, Google Calendar, etc.)
+  demoUrl: "",                          // enlace de tu calendario (Calendly, etc.); vacío = se pide por WhatsApp
   ejemploWeb: "muestra-restaurante/index.html",  // página de muestra, alojada junto a esta
   precios: { esencial: "A cotizar", negocio: "A cotizar", medida: "A cotizar" }  // ej.: "Desde $500"
 };
@@ -543,7 +543,7 @@ $$("[data-link]").forEach(a => {
   if (t === "email") a.href = "mailto:" + CONFIG.email;
   if (t === "tel") a.href = "tel:" + CONFIG.telefono.replace(/[^\d+]/g, "");
   if (t === "ejemploWeb") a.href = CONFIG.ejemploWeb;
-  if (t === "demo") { a.href = CONFIG.demoUrl; if (CONFIG.demoUrl.startsWith("#")) a.removeAttribute("target"); }
+  if (t === "demo") a.href = CONFIG.demoUrl || wa("Hola, quiero agendar una demo.");
 });
 $$("[data-text]").forEach(e => e.textContent = e.dataset.text === "email" ? CONFIG.email : CONFIG.telefono);
 $$("[data-price]").forEach(e => e.textContent = CONFIG.precios[e.dataset.price]);
