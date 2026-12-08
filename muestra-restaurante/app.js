@@ -45,7 +45,7 @@
 
     function selectHeroVideo() {
       const saveData = navigator.connection && navigator.connection.saveData;
-      const useMobile = mq.matches || Boolean(saveData);
+      const useMobile = mq.matches || Boolean(saveData) || window.self !== window.top;
       const nextSrc = useMobile ? "hero-mobile.mp4" : "hero.mp4";
       if (heroVideo.getAttribute("src") === nextSrc) return;
       heroVideo.classList.remove("ready");

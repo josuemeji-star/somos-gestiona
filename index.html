@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Somos Gestiona — Apps y páginas web a medida para pymes y consultorios</title>
+<title>Somos Gestiona — Aplicaciones y páginas web a medida para pymes y consultorios</title>
 <meta name="description" content="Somos Gestiona: diseñamos aplicaciones a medida para atención de clientes, finanzas e inventarios, y también páginas web. Para pymes, clínicas y consultorios.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161514'/%3E%3Cg transform='translate(9.6 9.6) scale(.7)'%3E%3Cpath d='M48 20A20 20 0 1 0 52 32H36' fill='none' stroke='%23F5EFE6' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34' cy='32' r='5.5' fill='%23DE5D35'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,8 @@
   .bar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(22px,4vw,48px);border:1px solid transparent;border-radius:999px;transition:all .6s var(--ease)}
   header.s{padding-top:14px}
   header.s .bar{width:min(92%,1040px);padding:8px 10px 8px 26px;background:rgba(250,247,242,.6);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(90,60,30,.12)}
-  section[id]{scroll-margin-top:64px}
+  section[id],form{scroll-margin-top:96px}
+  [hidden]{display:none!important}
   .logo{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}
   .logo svg{width:36px;height:36px;flex:none}
   .logo span{line-height:1}
@@ -56,7 +57,10 @@
   .links{display:flex;gap:30px;font-size:.9rem;font-weight:500}
   .links a{position:relative;padding:4px 0}
   .links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-  .links a:hover::after{transform:scaleX(1)}
+  .links a:hover::after,.links a.act::after{transform:scaleX(1)}
+  .links a.act::after{background:var(--accent);height:2px}
+  .bar .pill.act{background:var(--ink);color:var(--cream)}
+  .drawer a.act{color:var(--accent)}
   .bar .pill{padding:10px 20px;font-size:.86rem}
   .burger{display:none;background:var(--soft);border:0;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(90,60,30,.12)}
   .drawer{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);background:var(--soft);z-index:45;transform:translateX(100%);transition:transform .4s var(--ease);padding:96px 32px;display:flex;flex-direction:column;gap:22px;font-size:1.3rem;font-weight:600;box-shadow:-20px 0 60px rgba(0,0,0,.15)}
@@ -104,6 +108,10 @@
   .li{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;padding:9px 0;border-bottom:1px solid var(--line)}
   .li:last-child{border:0}
   .chip{font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#fbe3d8;color:#a8401f;white-space:nowrap}
+  .chip.ok{background:#e2f3e8;color:#1c6b3c}.chip.bad{background:#f6d6d4;color:#9a2b26}.chip.info{background:#e1ecf7;color:#1f4f82}
+  .li.libre{color:var(--muted)}
+  .li.flash{animation:flash 1.4s var(--ease)}
+  @keyframes flash{0%{background:#fbe3d8;box-shadow:0 0 0 6px #fbe3d8}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 
   /* Marquesinas */
   .marquee{overflow:hidden;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -112,9 +120,9 @@
   .track span{font-weight:700;letter-spacing:.08em;font-size:.9rem;white-space:nowrap;opacity:.45;transition:opacity .3s}
   .track span:hover{opacity:1}
   @keyframes slide{to{transform:translateX(-50%)}}
-  .marquee.big{padding:34px 0}
-  .marquee.big .track{gap:34px;animation-duration:44s}
-  .marquee.big .track span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(2.6rem,7vw,5.4rem);letter-spacing:-.01em;opacity:1}
+  .marquee.big{padding:22px 0}
+  .marquee.big .track{gap:26px;animation-duration:36s}
+  .marquee.big .track span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:-.01em;opacity:1}
   .marquee.big .track span:nth-child(even){color:var(--accent)}
 
   /* Para quién */
@@ -133,7 +141,11 @@
   .exp{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
   .svc{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid var(--line);font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.02em;color:#b3aba2;cursor:pointer;transition:.45s var(--ease)}
   .svc:last-of-type{border-bottom:1px solid var(--line)}
+  .svc{position:relative}
   .svc.on{color:var(--ink);padding-left:14px}
+  .svc.on::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:left;animation:svcbar var(--svct,15s) linear both}
+  .exp.pausa .svc.on::after{animation:none;opacity:.35}
+  @keyframes svcbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .svc i{font-style:normal;font-size:.76rem;font-weight:600;letter-spacing:.12em;color:var(--accent)}
   .viewer{position:sticky;top:110px;background:var(--cream);border:1px solid var(--line);border-radius:24px;min-height:470px;overflow:hidden}
   .view{position:absolute;inset:36px;opacity:0;transform:translateY(16px);transition:.6s var(--ease);pointer-events:none}
@@ -151,7 +163,11 @@
   .browser .top{display:flex;gap:6px;align-items:center;padding:11px 14px;background:#232120}
   .browser .top i{width:9px;height:9px;border-radius:50%;background:#4a4643}
   .browser .top span{margin-left:10px;font-size:.72rem;color:#a39b92}
-  .browser img{display:block;width:100%;height:auto}
+  .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#161514}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .shot iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .8s}
+  .shot iframe.ok{opacity:1}
+  .browser .hint{display:block;padding:9px 14px;background:#232120;color:#a39b92;font-size:.72rem;text-align:center}
 
   /* Sistema en línea */
   .live{background:var(--ink);color:var(--cream)}
@@ -171,6 +187,8 @@
   .tele{margin-top:26px}
   .tele small{font-size:.64rem;font-weight:600;letter-spacing:.24em;color:#8f877e}
   .tele strong{display:block;font-size:1.8rem;font-weight:700;margin:6px 0 10px}
+  .tele strong,#hCaja{transition:color .8s}
+  .tele strong.tick,#hCaja.tick{color:var(--accent);transition:none}
   .bar-t{height:3px;background:rgba(255,255,255,.1)}
   .bar-t i{display:block;height:100%;background:var(--accent);width:0;transition:width 1.8s var(--ease)}
   .hfoot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
@@ -225,20 +243,42 @@
   .wa:hover{background:#178a45;border-color:#178a45;color:#fff}
   .form-note{font-size:.8rem;color:var(--muted)}
 
-  footer{border-top:1px solid var(--line);padding:36px 0;font-size:.88rem;color:var(--muted)}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-  .foot a:hover{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:46px 0 30px;font-size:.9rem;color:var(--muted)}
+  .foot{display:grid;gap:26px}
+  .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:18px 32px}
+  .frow.b{border-top:1px solid var(--line);padding-top:20px;font-size:.84rem;align-items:center}
+  .ftag{max-width:330px;margin-top:12px}
+  .fnav,.fsoc{display:flex;flex-wrap:wrap;gap:8px 24px}
+  .fnav{padding-top:8px}
+  .fnav a{color:var(--ink);font-weight:600}
+  .foot a:hover{color:var(--accent)}
   .fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}
   .fab:hover{transform:scale(1.07)}
   .fab svg{width:30px;height:30px;fill:#fff}
 
   /* Ventana de demo */
-  .modal{position:fixed;inset:0;z-index:60;background:rgba(22,21,20,.55);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(22,21,20,.55);backdrop-filter:blur(10px);display:none;place-items:center;padding:16px;overflow-y:auto}
   .modal.open{display:grid}
-  .sheet{background:var(--soft);border-radius:24px;max-width:560px;width:100%;padding:36px;position:relative;animation:rise .6s var(--ease) both}
+  .sheet{background:var(--soft);border-radius:24px;max-width:600px;width:100%;padding:clamp(22px,4vw,36px);position:relative;animation:rise .6s var(--ease) both;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
   .sheet h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:2.1rem;margin-bottom:6px}
   .x{position:absolute;top:14px;right:18px;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--ink)}
-  .video-ph{aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin:16px 0;background:var(--cream);text-align:center;padding:16px}
+  .app{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin:16px 0 14px}
+  .app-top{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--ink)}
+  .app-top i{width:9px;height:9px;border-radius:50%;background:#4a4643}
+  .app-top span{margin-left:8px;font-size:.72rem;color:#b8b0a7}
+  .app-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--cream)}
+  .app-tabs button{flex:1;font:inherit;font-size:.82rem;font-weight:600;padding:11px 4px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer}
+  .app-tabs button.on{color:var(--ink);border-bottom-color:var(--accent);background:#fff}
+  .app-pane{display:none;padding:10px 18px;min-height:214px}
+  .app-pane.on{display:block}
+  .app-pane small{color:var(--muted);font-size:.74rem;display:block;margin-top:6px}
+  .app-pane .big{font-size:1.8rem;margin-bottom:4px;transition:color .8s}
+  .app-pane .big.tick{color:var(--accent);transition:none}
+  .demo-cap{min-height:3.2em;font-weight:600;font-size:.98rem}
+  .demo-bar{height:3px;background:var(--line);border-radius:2px;margin:8px 0 16px;overflow:hidden}
+  .demo-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s var(--ease)}
+  .demo-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .demo-btns .pill{padding:11px 20px;font-size:.88rem}
 
   @media (max-width:940px){
     section{padding:70px 0}
@@ -248,6 +288,7 @@
     .stage{height:440px;max-width:520px}
     .viewer{position:relative;top:0}
     .hud{justify-self:start}
+    footer{padding-bottom:92px}
     .steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}
   }
   @media (max-width:560px){
@@ -279,7 +320,7 @@
       <p class="lead rise">Diseñamos aplicaciones y páginas web a la medida de pymes, clínicas y consultorios: citas, cobros y stock en un solo lugar.</p>
       <div class="hero-cta rise">
         <button class="cta" id="openDemo">Ver una demo <span>↗</span></button>
-        <a class="pill" href="#contacto">Pedir cotización</a>
+        <a class="pill" href="#form">Pedir cotización</a>
       </div>
       <div class="proof rise">
         <div class="avs"><b>🦷</b><b>🏪</b><b>🍽️</b><b>🔧</b></div>
@@ -332,7 +373,7 @@
     <div>
       <div class="tag">Soluciones</div>
       <h2>Qué podemos <em>construir</em> para ti</h2>
-      <p class="lead" style="margin-bottom:30px">Toca o pasa el cursor por cada una. Elige un módulo o combínalos en una sola app.</p>
+      <p class="lead" style="margin-bottom:30px">Puedes elegir un módulo únicamente o combinarlos todos en una sola aplicación.</p>
       <div class="svc on" data-v="v1">Atención de clientes <i>01</i></div>
       <div class="svc" data-v="v2">Finanzas <i>02</i></div>
       <div class="svc" data-v="v3">Inventarios <i>03</i></div>
@@ -341,13 +382,13 @@
     </div>
     <div class="viewer">
       <div class="view on" id="v1"><div class="tag">Agenda · Hoy</div><p>Citas, historial por cliente y recordatorios automáticos por WhatsApp. Menos ausencias, más horas ocupadas.</p>
-        <div class="mini"><div class="li">09:00 · Ana Rojas <span class="chip" style="background:#e2f3e8;color:#1c6b3c">Confirmada</span></div><div class="li">09:30 · Luis Mora <span class="chip">Pendiente</span></div><div class="li">10:30 · María Fernández <span class="chip" style="background:#e2f3e8;color:#1c6b3c">Confirmada</span></div><div class="li" style="color:var(--muted)">11:30 · Espacio libre</div></div></div>
+        <div class="mini" aria-live="off"><div class="li" id="a1">09:00 · Ana Rojas <span class="chip ok">Confirmada</span></div><div class="li" id="a2">09:30 · Luis Mora <span class="chip">Pendiente</span></div><div class="li" id="a3">10:30 · María Fernández <span class="chip ok">Confirmada</span></div><div class="li libre" id="a4">11:30 · Espacio libre</div></div></div>
       <div class="view" id="v2"><div class="tag">Finanzas · Este mes</div><p>Ingresos, gastos, cuentas por cobrar y cierre de caja diario. Números claros sin esperar al contador.</p>
         <div class="mini"><div class="li">Ingresos <b>$18.450</b></div><div class="li">Gastos <b>$11.200</b></div><div class="li">Utilidad <b style="color:var(--accent)">$7.250</b></div><div class="li">Saldo · Luis Mora <span class="chip">$210 por cobrar</span></div></div></div>
       <div class="view" id="v3"><div class="tag">Inventario · Bodega</div><p>Cada venta o uso descuenta del stock, y el sistema avisa antes de que algo falte o se venza.</p>
-        <div class="mini"><div class="li">Guantes de nitrilo <span class="chip">Stock bajo · 2</span></div><div class="li">Resina compuesta A2 <b>14</b></div><div class="li">Anestesia local <span class="chip" style="background:#f6d6d4;color:#9a2b26">Agotado</span></div><div class="li">Mascarillas <b>22</b></div></div></div>
+        <div class="mini"><div class="li">Guantes de nitrilo <span class="chip">Stock bajo · 2</span></div><div class="li">Resina compuesta A2 <b>14</b></div><div class="li">Anestesia local <span class="chip bad">Agotado</span></div><div class="li">Mascarillas <b>22</b></div></div></div>
       <div class="view" id="v5"><div class="tag">Páginas web</div><p>Sitios que presentan tu negocio y convierten visitas en clientes: reservas, pedidos y contacto directo.</p>
-        <div class="mini"><div class="li">Diseño a tu marca</div><div class="li">Reservas y pedidos en línea</div><div class="li">Se ve bien en el celular</div><div class="li">Conectada con tu app de gestión</div></div></div>
+        <div class="mini"><div class="li">Diseño a tu marca</div><div class="li">Reservas y pedidos en línea</div><div class="li">Se ve bien en el celular</div><div class="li">Conectada con tu aplicación de gestión</div></div></div>
       <div class="view" id="v4"><div class="tag">A tu medida</div><p>Si tu negocio lo necesita, lo diseñamos. Todo conectado con el resto de la aplicación.</p>
         <div class="mini"><div class="li">Personal y turnos</div><div class="li">Tableros de indicadores</div><div class="li">Automatizaciones</div><div class="li">Acceso desde el celular</div></div></div>
     </div>
@@ -359,7 +400,7 @@
     <div>
       <div class="tag">Páginas web</div>
       <h2>También hacemos <em>tu página web</em></h2>
-      <p class="lead">La cara de tu negocio en internet, diseñada a tu marca y lista para recibir reservas, pedidos y consultas. Y si quieres, conectada con tu app de gestión.</p>
+      <p class="lead">La cara de tu negocio en internet, diseñada a tu marca y lista para recibir reservas, pedidos y consultas. Y si quieres, conectada con tu aplicación de gestión.</p>
       <ul class="checks">
         <li>Sitios para restaurantes, consultorios, tiendas y servicios</li>
         <li>Reservas, menú o catálogo y pedidos en línea</li>
@@ -369,7 +410,8 @@
     </div>
     <a class="browser" data-link="ejemploWeb" target="_blank" rel="noopener" aria-label="Abrir la página de muestra">
       <div class="top"><i></i><i></i><i></i><span>Proyecto de muestra · Sitio para restaurante</span></div>
-      <img src="ejemplo-web-steakhouse.png" alt="Página de muestra: sitio web de un restaurante de parrilla, con menú, reservas y pedidos en línea" loading="lazy" width="1280" height="800">
+      <div class="shot" id="shot"><img src="ejemplo-web-steakhouse.png" alt="Página de muestra: sitio web de un restaurante de parrilla, con menú, reservas y pedidos en línea" loading="lazy" width="1280" height="800"><iframe id="demoWeb" title="Recorrido automático por la página de muestra" tabindex="-1" aria-hidden="true"></iframe></div>
+      <span class="hint">Se recorre sola · ábrela para verla completa</span>
     </a>
   </div>
 </section>
@@ -379,7 +421,7 @@
     <div>
       <div class="tag">En vivo</div>
       <h2>Tu negocio, <em>de un vistazo</em></h2>
-      <p class="lead">Abres la app y sabes cómo va el día: cuántas citas hay confirmadas, qué falta en bodega y cuánto hay en caja. Sin llamar a nadie, desde donde estés.</p>
+      <p class="lead">Abres la aplicación y sabes cómo va el día: cuántas citas hay confirmadas, qué falta en bodega y cuánto hay en caja. Sin llamar a nadie, desde donde estés.</p>
       <div class="counts">
         <div><b><span data-n="3">0</span></b><span>Módulos conectados</span></div>
         <div><b><span data-n="24">0</span>/7</b><span>Desde el celular</span></div>
@@ -389,9 +431,9 @@
     <div class="hud" id="hud">
       <b class="k1"></b><b class="k2"></b>
       <div class="hrow"><span class="on"><span class="pulse"></span>SISTEMA EN LÍNEA</span><span>EJEMPLO</span></div>
-      <div class="tele"><small>CITAS CONFIRMADAS HOY</small><strong>16 / 18</strong><div class="bar-t"><i data-w="89"></i></div></div>
-      <div class="tele"><small>PRODUCTOS CON STOCK</small><strong>92%</strong><div class="bar-t"><i data-w="92"></i></div></div>
-      <div class="hrow hfoot"><span>CAJA DEL DÍA: $1.240</span><span class="ok">AL DÍA</span></div>
+      <div class="tele"><small>CITAS CONFIRMADAS HOY</small><strong id="hCitas">16 / 18</strong><div class="bar-t"><i data-w="89" id="hCitasBar"></i></div></div>
+      <div class="tele"><small>PRODUCTOS CON STOCK</small><strong id="hStock">92%</strong><div class="bar-t"><i data-w="92" id="hStockBar"></i></div></div>
+      <div class="hrow hfoot"><span>CAJA DEL DÍA: <span id="hCaja">$1.240</span></span><span class="ok">AL DÍA</span></div>
     </div>
   </div>
 </section>
@@ -409,7 +451,7 @@
     <h2>Cómo <em>trabajamos</em></h2>
     <div class="steps">
       <div class="step"><b>01</b><h3>Diagnóstico</h3><p>Conversamos sobre tu negocio y detectamos dónde se pierde tiempo y dinero.</p></div>
-      <div class="step"><b>02</b><h3>Diseño</h3><p>Te mostramos las pantallas antes de programar. Ajustamos hasta que te convenza.</p></div>
+      <div class="step"><b>02</b><h3>Diseño a tu medida</h3><p>Lo adaptamos a tus necesidades: te mostramos las pantallas antes de programar y ajustamos hasta que te convenza.</p></div>
       <div class="step"><b>03</b><h3>Desarrollo</h3><p>Construimos por etapas, con entregas que puedes probar desde el inicio.</p></div>
       <div class="step"><b>04</b><h3>Puesta en marcha</h3><p>Capacitamos a tu equipo y te acompañamos con soporte y mejoras.</p></div>
     </div>
@@ -425,20 +467,20 @@
         <h3>Esencial</h3><p class="muted">Un módulo para resolver un problema concreto.</p>
         <div class="price" data-price="esencial"></div>
         <ul><li>1 módulo a elegir</li><li>Hasta 3 usuarios</li><li>Web y celular</li><li>Capacitación inicial</li></ul>
-        <a href="#contacto" class="pill" data-plan="Esencial">Cotizar Esencial</a>
+        <a href="#form" class="pill" data-plan="Esencial">Cotizar Esencial</a>
       </div>
       <div class="plan top">
         <span class="badge">Más completo</span>
         <h3>Negocio</h3><p class="muted">Clientes, finanzas e inventario conectados.</p>
         <div class="price" data-price="negocio"></div>
         <ul><li>3 módulos integrados</li><li>Hasta 10 usuarios</li><li>Recordatorios por WhatsApp</li><li>Reportes y tablero</li><li>Soporte prioritario</li></ul>
-        <a href="#contacto" class="pill" data-plan="Negocio">Cotizar Negocio</a>
+        <a href="#form" class="pill" data-plan="Negocio">Cotizar Negocio</a>
       </div>
       <div class="plan">
         <h3>A medida</h3><p class="muted">Un sistema completo diseñado desde cero.</p>
         <div class="price" data-price="medida"></div>
         <ul><li>Módulos ilimitados</li><li>Usuarios y sucursales ilimitados</li><li>Integraciones con otros sistemas</li><li>Acompañamiento continuo</li></ul>
-        <a href="#contacto" class="pill" data-plan="A medida">Cotizar A medida</a>
+        <a href="#form" class="pill" data-plan="A medida">Cotizar A medida</a>
       </div>
     </div>
     <p class="note">El precio final depende del alcance. La cotización es gratuita y sin compromiso. ¿Solo necesitas una página web? Se cotiza aparte.</p>
@@ -450,8 +492,8 @@
 <section class="closing" id="cierre">
   <div class="orb"></div>
   <div class="wrap">
-    <h2>Pongamos tu negocio<br><em>en orden.</em></h2>
-    <a class="cta mag" id="mag" href="#contacto">Pedir cotización <span>↗</span></a>
+    <h2>Ponemos tu negocio<br><em>en orden.</em></h2>
+    <a class="cta mag" id="mag" href="#form">Pedir cotización <span>↗</span></a>
   </div>
 </section>
 
@@ -498,9 +540,15 @@
 
 <footer>
   <div class="wrap foot">
-    <a href="#inicio" class="logo" style="color:var(--ink)"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M48 20A20 20 0 1 0 52 32H36" fill="none" stroke="#161514" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="32" r="5.5" fill="#DE5D35"/></svg><span><small>SOMOS</small><b style="--i:0">G</b><b style="--i:1">e</b><b style="--i:2">s</b><b style="--i:3">t</b><b style="--i:4">i</b><b style="--i:5">o</b><b style="--i:6">n</b><b style="--i:7">a</b><i style="--i:8">.</i></span></a>
-    <span>Apps y páginas web a medida para pymes, clínicas y consultorios.</span>
-    <span>© <span id="year"></span> Somos Gestiona · <a data-link="email" data-text="email"></a> · <a data-link="tel" data-text="tel"></a></span>
+    <div class="frow"><div><a href="#inicio" class="logo" style="color:var(--ink)"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M48 20A20 20 0 1 0 52 32H36" fill="none" stroke="#161514" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="32" r="5.5" fill="#DE5D35"/></svg><span><small>SOMOS</small><b style="--i:0">G</b><b style="--i:1">e</b><b style="--i:2">s</b><b style="--i:3">t</b><b style="--i:4">i</b><b style="--i:5">o</b><b style="--i:6">n</b><b style="--i:7">a</b><i style="--i:8">.</i></span></a>
+    <p class="ftag">Aplicaciones y páginas web a medida para pymes, clínicas y consultorios.</p></div>
+      <nav class="fnav" aria-label="Secciones"><a href="#soluciones">Soluciones</a><a href="#paginas-web">Páginas web</a><a href="#proceso">Proceso</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></nav>
+    </div>
+    <div class="frow b">
+      <span>© <span id="year"></span> Somos Gestiona</span>
+      <span class="fsoc"><a data-link="email" data-text="email"></a><a data-link="tel" data-text="tel"></a></span>
+      <span class="fsoc"><a data-link="instagram" target="_blank" rel="noopener" hidden>Instagram</a><a data-link="facebook" target="_blank" rel="noopener" hidden>Facebook</a><a href="#inicio">somosgestiona.com</a></span>
+    </div>
   </div>
 </footer>
 
@@ -508,15 +556,32 @@
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.56.12-.64.8-.79.97-.29.18-.54.06a6.700 6.700 0 0 1-2-1.230 7.400 7.400 0 0 1-1.370-1.700c-.14-.25 0-.38.11-.5s.25-.29.37-.43a1.700 1.700 0 0 0 .25-.42.46.46 0 0 0 0-.43c-.06-.12-.56-1.34-.76-1.840s-.4-.42-.56-.43h-.47a.9.9 0 0 0-.66.31 2.800 2.800 0 0 0-.86 2.050 4.800 4.800 0 0 0 1 2.550 11 11 0 0 0 4.200 3.700c.59.25 1.050.4 1.400.52a3.400 3.400 0 0 0 1.550.1 2.540 2.540 0 0 0 1.660-1.170 2 2 0 0 0 .14-1.170c-.06-.11-.22-.17-.47-.29z"/></svg>
 </a>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Demo">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Demostración">
   <div class="sheet">
     <button class="x" id="closeDemo" aria-label="Cerrar">×</button>
     <h3>Así se ve tu día</h3>
-    <p class="lead" style="font-size:.95rem">Una muestra de la agenda de un consultorio.</p>
-    <div class="video-ph">▶ Aquí irá tu video de demostración</div>
-    <div class="slot">09:00 · Ana Rojas<span>Control de ortodoncia · confirmada</span></div>
-    <div class="slot">09:30 · Luis Mora<span>Extracción · pendiente de confirmar</span></div>
-    <div class="slot">10:30 · María Fernández<span>Limpieza dental · confirmada</span></div>
+    <p class="lead" style="font-size:.95rem">Un recorrido corto por la aplicación de un consultorio. Es un ejemplo: la tuya se diseña a tu medida.</p>
+    <div class="app">
+      <div class="app-top"><i></i><i></i><i></i><span>Consultorio · Demostración</span></div>
+      <div class="app-tabs" id="demoTabs"><button type="button" data-p="pa" class="on">📅 Agenda</button><button type="button" data-p="pc">💵 Caja</button><button type="button" data-p="pi">📦 Inventario</button></div>
+      <div class="app-pane on" id="pa">
+        <div class="li" id="d1"></div><div class="li" id="d2"></div><div class="li" id="d3"></div><div class="li" id="d4"></div>
+      </div>
+      <div class="app-pane" id="pc">
+        <small>Caja del día</small><div class="big" id="dCaja">$1.240</div>
+        <div class="li">08:00 · Sofía Castro · Valoración <b>+$45</b></div>
+        <div class="li" id="dCobro" hidden>09:00 · Ana Rojas · Control de ortodoncia <b>+$80</b></div>
+      </div>
+      <div class="app-pane" id="pi">
+        <div class="li" id="dGuantes"></div>
+        <div class="li">Resina compuesta A2 <b id="dResina">14</b></div>
+        <div class="li">Mascarillas <b>22</b></div>
+        <div class="li" id="dAviso" hidden>🔔 Pedido sugerido: guantes de nitrilo</div>
+      </div>
+    </div>
+    <p class="demo-cap" id="demoCap" aria-live="polite"></p>
+    <div class="demo-bar"><i id="demoBar"></i></div>
+    <div class="demo-btns"><button class="pill" type="button" id="demoRe">↻ Repetir</button><a class="pill wa" href="#form" id="demoCta">Pedir cotización</a></div>
   </div>
 </div>
 
