@@ -85,6 +85,7 @@ const marcar = el => { el.classList.add("tick"); setTimeout(() => el.classList.r
 
 // Lista de soluciones: avanza sola y se detiene mientras alguien la explora
 const SVC_SEG = 5;   // segundos que se muestra cada solución
+const SVC_TOQUE = 12; // en celular: segundos de pausa después de tocar
 const svcs = $$(".svc"), exp = $(".exp"); let svcI = 0, svcT = 0, svcVisible = false, svcMano = false;
 exp.style.setProperty("--svct", SVC_SEG + "s");
 const svcVer = i => {
@@ -100,9 +101,15 @@ svcs.forEach((s, i) => {
   s.addEventListener("mouseenter", () => svcVer(i));
   s.addEventListener("click", () => { svcVer(i); svcReloj(); });
 });
-if (matchMedia("(hover:hover)").matches) {   // en pantallas táctiles no hay cursor que la detenga
+if (matchMedia("(hover:hover)").matches) {   // con cursor: se detiene mientras está encima
   exp.addEventListener("mouseenter", () => { svcMano = true; svcReloj(); });
   exp.addEventListener("mouseleave", () => { svcMano = false; svcVer(svcI); svcReloj(); });
+} else {   // con el dedo: se detiene al tocar y sigue sola tras unos segundos sin tocar
+  let svcToque = 0;
+  exp.addEventListener("touchstart", () => {
+    svcMano = true; svcReloj(); clearTimeout(svcToque);
+    svcToque = setTimeout(() => { svcMano = false; svcVer(svcI); svcReloj(); }, SVC_TOQUE * 1000);
+  }, { passive: true });
 }
 new IntersectionObserver(es => es.forEach(e => { svcVisible = e.isIntersecting; if (svcVisible && !svcMano) svcVer(svcI); svcReloj(); }), { threshold: .2 }).observe(exp);
 
