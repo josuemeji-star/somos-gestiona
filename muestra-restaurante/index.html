@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GESTIONA — Steakhouse Artesanal · Parrilla a la Leña</title>
+  <meta name="description" content="Fuego, corte y sazón. Descubre GESTIONA, steakhouse artesanal a la leña con cortes prime madurados, cava seleccionada y pedidos en línea." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal: #141414;
+      --charcoal-elevated: #1e1e1e;
+      --charcoal-border: #303030;
+      --warm-white: #FAF8F5;
+      --warm-card: #FCFBF9;
+      --warm-muted: #B6B0A8;
+      --text-muted: #5C564F;
+      --border: #E2DDD5;
+      --crimson: #B3121F;
+      --crimson-hover: #940E19;
+      --star-gold: #C99A2E;
+      --verified: #1F7A4C;
+      --verified-soft: #E5F4EC;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 1024px) { .container { padding: 0 40px; } }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--crimson);
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--crimson); color: var(--warm-white);
+      padding: 14px 28px; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      transition: background 0.25s;
+    }
+    .btn-primary:hover { background: var(--crimson-hover); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(250, 248, 245, 0.45); color: var(--warm-white);
+      padding: 14px 28px; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--warm-white); background: rgba(250, 248, 245, 0.1); }
+
+    /* Reveal animations */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      background: linear-gradient(to bottom, rgba(20,20,20,0.85), rgba(20,20,20,0.35), transparent);
+      transition: background 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled, .navbar.menu-open {
+      background: rgba(20, 20, 20, 0.96);
+      border-bottom-color: var(--charcoal-border);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--warm-white); font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: 0.22em; }
+    .nav-links { display: none; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,248,245,0.8); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--warm-white); }
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--charcoal-border); padding: 8px 14px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-white);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cart-btn:hover { border-color: var(--crimson); background: rgba(179,18,31,0.15); }
+    .cart-badge {
+      min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; background: var(--charcoal-elevated); color: var(--warm-muted);
+    }
+    .cart-badge.has-items { background: var(--crimson); color: var(--warm-white); }
+    .mobile-controls { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu { display: none; background: var(--charcoal); border-top: 1px solid var(--charcoal-border); padding: 24px; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 16px; }
+    .mobile-menu a { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,248,245,0.85); }
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .mobile-controls, .mobile-menu { display: none !important; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh; width: 100%;
+      display: flex; align-items: flex-end; overflow: hidden;
+      background: var(--charcoal); color: var(--warm-white);
+    }
+    .hero canvas, .hero video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+    }
+    .hero video { opacity: 0; transition: opacity 0.7s; }
+    .hero video.ready { opacity: 1; }
+    .hero-grad-lr { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(20,20,20,0.9), rgba(20,20,20,0.45), transparent); }
+    .hero-grad-bt { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20,20,20,0.9), rgba(20,20,20,0.35), rgba(20,20,20,0.15)); }
+    .hero-content { position: relative; z-index: 10; width: 100%; padding: 140px 0 80px; }
+    .hero-inner { max-width: 660px; }
+    .hero h1 { font-size: clamp(40px, 6.2vw, 72px); line-height: 1.08; margin-top: 20px; }
+    .hero h1 .italic-line { display: block; font-style: italic; margin-top: 4px; color: rgba(250,248,245,0.95); }
+    .hero p.lead { margin-top: 24px; max-width: 520px; font-size: 15px; line-height: 1.65; color: var(--warm-muted); }
+    .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* Sections */
+    .section-light { background: var(--warm-white); color: var(--charcoal); padding: 96px 0; }
+    .section-dark { background: var(--charcoal); color: var(--warm-white); padding: 96px 0; }
+    .section-title { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.15; margin-top: 14px; }
+
+    /* Nosotros */
+    .about-grid { display: grid; gap: 48px; }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: 5fr 7fr; align-items: start; } }
+    .about-text p { margin-top: 20px; font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+    .about-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); }
+    .features-grid { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 640px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+    .feature-item h3 { font-size: 18px; margin-top: 10px; }
+    .feature-item p { margin-top: 6px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .about-photos { display: grid; gap: 24px; }
+    @media (min-width: 640px) { .about-photos { grid-template-columns: 7fr 5fr; } .about-photo-2 { margin-top: 64px; } }
+    .about-photos img { width: 100%; object-fit: cover; background: var(--charcoal); }
+    .about-photo-1 img { aspect-ratio: 4/5; }
+    .about-photo-2 img { aspect-ratio: 3/4; }
+    .photo-caption { margin-top: 10px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+
+    /* Menu */
+    .menu-section { border-top: 1px solid var(--border); }
+    .menu-layout { margin-top: 52px; display: grid; gap: 40px; }
+    @media (min-width: 1024px) { .menu-layout { grid-template-columns: 240px 1fr; } }
+    .menu-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 1024px) { .menu-cats { flex-direction: column; position: sticky; top: 108px; gap: 4px; } }
+    .cat-btn {
+      padding: 10px 16px; text-align: left; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+      border: 1px solid var(--border); background: var(--warm-card); transition: all 0.2s;
+    }
+    .cat-btn.active { background: var(--crimson); color: var(--warm-white); border-color: var(--crimson); }
+    @media (min-width: 1024px) {
+      .cat-btn { border: none; border-left: 2px solid transparent; background: transparent; padding: 12px 16px; }
+      .cat-btn.active { background: transparent; color: var(--crimson); border-left-color: var(--crimson); }
+    }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 640px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1200px) { .menu-grid { grid-template-columns: repeat(4, 1fr); } }
+    .dish-card { display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--warm-card); transition: border-color 0.25s; }
+    .dish-card:hover { border-color: rgba(20,20,20,0.3); }
+    .dish-img-wrap { aspect-ratio: 4/3; overflow: hidden; background: var(--charcoal); }
+    .dish-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .dish-card:hover .dish-img-wrap img { transform: scale(1.05); }
+    .dish-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .dish-body h3 { font-size: 18px; line-height: 1.3; }
+    .dish-body p { margin-top: 8px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+    .dish-footer { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; }
+    .dish-price { font-size: 14px; font-weight: 600; color: var(--crimson); }
+    .add-btn {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--crimson); color: var(--warm-white); font-size: 18px; transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--crimson-hover); }
+    .add-btn.added { background: var(--charcoal); }
+
+    /* How it works */
+    .steps-grid { margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--charcoal-border); display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+    .step-num { font-family: var(--font-serif); font-size: 30px; color: var(--crimson); }
+    .step-item h3 { margin-top: 14px; font-size: 20px; }
+    .step-item p { margin-top: 10px; font-size: 13px; color: var(--warm-muted); line-height: 1.6; }
+    .hiw-photos { margin-top: 56px; display: grid; gap: 24px; }
+    @media (min-width: 768px) { .hiw-photos { grid-template-columns: 1fr 1fr; } }
+    .hiw-photos img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .hiw-cta {
+      margin-top: 56px; border: 1px solid var(--charcoal-border); background: var(--charcoal-elevated);
+      padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .hiw-cta h3 { font-size: clamp(26px, 3vw, 36px); margin-top: 10px; }
+
+    /* Reviews */
+    .reviews-grid { margin-top: 52px; display: grid; gap: 28px; }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); background: var(--warm-card); padding: 32px; }
+    .stars { display: flex; gap: 4px; color: var(--star-gold); font-size: 16px; }
+    .review-card blockquote { margin-top: 22px; font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 1.6; }
+    .review-meta { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-author { font-size: 14px; font-weight: 500; }
+    .review-city { font-size: 12px; color: var(--text-muted); }
+    .verified-badge { font-size: 11px; font-weight: 500; color: var(--verified); background: var(--verified-soft); padding: 4px 10px; border-radius: 999px; }
+
+    /* Gallery */
+    .gallery-strip { margin-top: 52px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .gallery-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .gallery-strip { grid-template-columns: repeat(5, 1fr); } }
+    .gallery-item { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--charcoal-elevated); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .curtain {
+      position: absolute; inset: 0; background: var(--charcoal);
+      transform-origin: top center; transform: scaleY(1);
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .gallery-strip.open .curtain { transform: scaleY(0); }
+    .newsletter { margin-top: 72px; padding-top: 52px; border-top: 1px solid var(--charcoal-border); display: grid; gap: 32px; align-items: center; }
+    @media (min-width: 1024px) { .newsletter { grid-template-columns: 1fr 1fr; } }
+    .newsletter-form { display: flex; flex-wrap: wrap; gap: 12px; }
+    .newsletter-form input {
+      flex: 1; min-width: 220px; border: 1px solid var(--charcoal-border);
+      background: var(--charcoal-elevated); color: var(--warm-white); padding: 14px 16px; font-size: 14px; outline: none;
+    }
+    .newsletter-form input:focus { border-color: var(--crimson); }
+
+    /* Location */
+    .location-grid { display: grid; gap: 48px; align-items: start; }
+    @media (min-width: 1024px) { .location-grid { grid-template-columns: 5fr 7fr; } }
+    .contact-list { margin-top: 32px; display: flex; flex-direction: column; gap: 22px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+    .contact-val { margin-top: 4px; font-size: 14px; }
+    .map-wrap { border: 1px solid var(--border); overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+    /* Final CTA & Footer */
+    .crimson-band { background: var(--crimson); color: var(--warm-white); padding: 80px 0; }
+    .crimson-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+    .btn-invert {
+      border: 1px solid var(--warm-white); background: var(--warm-white); color: var(--crimson);
+      padding: 16px 32px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: all 0.25s;
+    }
+    .btn-invert:hover { background: transparent; color: var(--warm-white); }
+    footer { background: var(--charcoal); color: var(--warm-white); padding: 56px 0 40px; }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-muted); }
+    .footer-links a:hover { color: var(--warm-white); }
+    .footer-copy { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--charcoal-border); font-size: 12px; color: var(--warm-muted); }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(20,20,20,0.78);
+      backdrop-filter: blur(4px); display: none;
+    }
+    .overlay.open { display: flex; }
+    .drawer-overlay { justify-content: flex-end; }
+    .modal-overlay { align-items: center; justify-content: center; padding: 16px; }
+    .drawer { width: 100%; max-width: 420px; height: 100%; background: var(--warm-white); color: var(--charcoal); display: flex; flex-direction: column; }
+    .modal-box { width: 100%; max-width: 440px; background: var(--warm-white); color: var(--charcoal); padding: 32px; border: 1px solid var(--border); }
+    .drawer-head, .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+    .modal-head { padding: 0 0 16px; border: none; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--border); background: #F3EFEA; }
+    .field { margin-top: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; border: 1px solid var(--border); background: var(--warm-card); padding: 10px 12px; font-size: 14px; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <!-- 1. Navbar -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navegación principal">
+      <a href="#inicio" class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#B3121F" stroke="#B3121F" stroke-width="1.5"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2-1-4-2-5.5 2 1.5 4 4.2 4 7.5a8 8 0 1 1-16 0c0-4.2 3.2-7.8 8-10.5z"/></svg>
+        <span>GESTIONA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+        <button type="button" class="cart-btn" id="openCartDesktop">
+          <span>Carrito</span>
+          <span class="cart-badge" id="cartCountDesktop">0</span>
+        </button>
+      </div>
+      <div class="mobile-controls">
+        <button type="button" class="cart-btn" id="openCartMobile">
+          <span>Carrito</span>
+          <span class="cart-badge" id="cartCountMobile">0</span>
+        </button>
+        <button type="button" id="menuToggle" aria-label="Abrir menú" style="color:#FAF8F5;font-size:22px;padding:6px;">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#menu">Menú</a>
+      <a href="#pedidos">Pedidos</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section id="inicio" class="hero">
+    <canvas id="emberCanvas" aria-hidden="true"></canvas>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="hero-grad-lr" aria-hidden="true"></div>
+    <div class="hero-grad-bt" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-inner">
+          <p class="eyebrow">STEAKHOUSE ARTESANAL · PARRILLA A LA LEÑA</p>
+          <h1>
+            <span>Fuego, corte y sazón.</span>
+            <span class="italic-line">El sabor de verdad.</span>
+          </h1>
+          <p class="lead">Cortes madurados sellados sobre brasas vivas de encino, cocina de origen y una mesa pensada para disfrutarse sin prisas.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary open-reserve">Reservar mesa</button>
+            <a href="#menu" class="btn-outline">Ordenar en línea</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Nosotros -->
+  <section id="nosotros" class="section-light">
+    <div class="container about-grid">
+      <div class="about-text reveal">
+        <p class="eyebrow">NOSOTROS</p>
+        <h2 class="section-title">A fuego abierto</h2>
+        <p>En GESTIONA entendemos el fuego como oficio y paciencia. Cada corte pasa por nuestra cámara de maduración antes de encontrarse con las brasas vivas de leña, logrando una costra precisa y un centro jugoso que respeta el origen del producto.</p>
+        <p>Nuestro salón íntimo y cocina a la vista invitan a compartir una velada pausada, acompañada de vinos seleccionados y coctelería clásica ahumada.</p>
+        <a href="#menu" class="about-link">Ver menú completo →</a>
+        <div class="features-grid">
+          <div class="feature-item"><div style="color:#B3121F;font-size:18px;">✦</div><h3>Calidad premium</h3><p>Selección estricta de cortes prime madurados en seco por 35 días.</p></div>
+          <div class="feature-item"><div style="color:#B3121F;font-size:18px;">✦</div><h3>Parrilla a la leña</h3><p>Brasas vivas de encino blanco que sellan el sabor y el aroma ahumado.</p></div>
+          <div class="feature-item"><div style="color:#B3121F;font-size:18px;">✦</div><h3>Ingredientes locales</h3><p>Vegetales de temporada, hierbas frescas y sal de mar de productores cercanos.</p></div>
+          <div class="feature-item"><div style="color:#B3121F;font-size:18px;">✦</div><h3>Recetas de autor</h3><p>Reducciones, mantequillas compuestas y guarniciones hechas cada mañana.</p></div>
+        </div>
+      </div>
+      <div class="about-photos">
+        <div class="about-photo-1 reveal">
+          <img src="images/salon.jpg" alt="Salón principal de GESTIONA" />
+          <p class="photo-caption">Salón principal · Cocina a la vista</p>
+        </div>
+        <div class="about-photo-2 reveal">
+          <img src="images/tomahawk.jpg" alt="Corte Tomahawk a la leña" />
+          <p class="photo-caption">Tomahawk Prime · Brasas de encino</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Menú -->
+  <section id="menu" class="section-light menu-section">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">LA CARTA</p>
+        <h2 class="section-title">Explora nuestro menú</h2>
+      </div>
+      <div class="menu-layout">
+        <aside class="menu-cats" id="menuCats" aria-label="Categorías del menú"></aside>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Cómo funciona -->
+  <section id="pedidos" class="section-dark">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">CÓMO FUNCIONA</p>
+        <h2 class="section-title">De nuestras brasas hasta tu mesa</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item reveal"><div class="step-num">01</div><h3>Agrega al carrito</h3><p>Elige tus cortes, guarniciones y vinos favoritos directo desde nuestra carta.</p></div>
+        <div class="step-item reveal"><div class="step-num">02</div><h3>Paga en línea</h3><p>Confirma tu pedido de forma rápida y segura en cuestión de segundos.</p></div>
+        <div class="step-item reveal"><div class="step-num">03</div><h3>Tu pedido va en camino</h3><p>Sellamos tu corte al momento y lo empacamos para conservar su temperatura ideal.</p></div>
+        <div class="step-item reveal"><div class="step-num">04</div><h3>Disfruta</h3><p>Recibe la experiencia completa de nuestra parrilla directo en tu mesa.</p></div>
+      </div>
+      <div class="hiw-photos">
+        <div class="reveal"><img src="images/parrilla-fuego.jpg" alt="Parrilla abierta de leña" loading="lazy" /></div>
+        <div class="reveal"><img src="images/ribeye.jpg" alt="Ribeye prime sellado" loading="lazy" /></div>
+      </div>
+      <div class="hiw-cta reveal">
+        <div>
+          <p class="eyebrow">PEDIDO A DOMICILIO O PARA LLEVAR</p>
+          <h3>¿Antojo de un corte perfecto?</h3>
+        </div>
+        <a href="#menu" class="btn-primary">Empezar pedido</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Reseñas -->
+  <section id="resenas" class="section-light">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">EXPERIENCIAS</p>
+        <h2 class="section-title">Lo que dicen nuestros comensales</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card reveal">
+          <div>
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“El Tomahawk a la leña llegó en el término exacto, con un aroma ahumado sutil y una mantequilla de ajo memorable. Uno de los mejores salones para cenar sin prisas.”</blockquote>
+          </div>
+          <div class="review-meta">
+            <div><div class="review-author">Alejandro Morales</div><div class="review-city">Ciudad de México</div></div>
+            <span class="verified-badge">✓ Verificado</span>
+          </div>
+        </article>
+        <article class="review-card reveal">
+          <div>
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Desde el carpaccio trufado hasta el Old Fashioned ahumado, cada detalle tiene intención. El servicio es atento sin resultar invasivo y el ambiente es impecable.”</blockquote>
+          </div>
+          <div class="review-meta">
+            <div><div class="review-author">Sofía Echeverría</div><div class="review-city">Monterrey</div></div>
+            <span class="verified-badge">✓ Verificado</span>
+          </div>
+        </article>
+        <article class="review-card reveal">
+          <div>
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Pedimos en línea para una cena en casa y los cortes llegaron calientes, sellados y empacados con cuidado editorial. El volcán de chocolate cerró la noche perfecto.”</blockquote>
+          </div>
+          <div class="review-meta">
+            <div><div class="review-author">Ricardo Valenzuela</div><div class="review-city">Guadalajara</div></div>
+            <span class="verified-badge">✓ Verificado</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Galería -->
+  <section id="galeria" class="section-dark">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">GALERÍA</p>
+        <h2 class="section-title">Instantes de fuego y mesa</h2>
+      </div>
+      <div class="gallery-strip" id="galleryStrip">
+        <div class="gallery-item"><img src="images/parrilla-fuego.jpg" alt="Brasas vivas de encino" loading="lazy" /><div class="curtain" style="transition-delay:0ms"></div></div>
+        <div class="gallery-item"><img src="images/tomahawk.jpg" alt="Tomahawk a la leña" loading="lazy" /><div class="curtain" style="transition-delay:110ms"></div></div>
+        <div class="gallery-item"><img src="images/salon.jpg" alt="Salón principal de GESTIONA" loading="lazy" /><div class="curtain" style="transition-delay:220ms"></div></div>
+        <div class="gallery-item"><img src="images/coctel-old-fashioned.jpg" alt="Old Fashioned ahumado" loading="lazy" /><div class="curtain" style="transition-delay:330ms"></div></div>
+        <div class="gallery-item"><img src="images/vino-copa.jpg" alt="Copa de vino tinto reserva" loading="lazy" /><div class="curtain" style="transition-delay:440ms"></div></div>
+      </div>
+      <div class="newsletter reveal">
+        <div>
+          <p class="eyebrow">BOLETÍN EDITORIAL</p>
+          <h3 style="font-size:30px;margin-top:10px;">Cenas maridaje y cortes de temporada</h3>
+          <p style="margin-top:8px;font-size:13px;color:var(--warm-muted);">Recibe invitaciones privadas a catas de cava y lanzamientos de nuestra cámara de maduración.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="tu@correo.com" aria-label="Correo electrónico" />
+          <button type="submit" class="btn-primary">Suscribirme</button>
+          <p id="newsletterMsg" style="width:100%;font-size:12px;margin-top:4px;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Ubicación y horarios -->
+  <section id="contacto" class="section-light">
+    <div class="container location-grid">
+      <div class="reveal">
+        <p class="eyebrow">UBICACIÓN Y HORARIOS</p>
+        <h2 class="section-title">Visítanos en el salón</h2>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-muted);">Nota: los siguientes datos de contacto, dirección y horarios son de ejemplo.</p>
+        <div class="contact-list">
+          <div class="contact-item"><span style="color:#B3121F;">☎</span><div><div class="contact-label">Teléfono (ejemplo)</div><div class="contact-val">+52 55 0100 2040</div></div></div>
+          <div class="contact-item"><span style="color:#B3121F;">✉</span><div><div class="contact-label">Correo electrónico (ejemplo)</div><div class="contact-val">reservas@gestiona-ejemplo.mx</div></div></div>
+          <div class="contact-item"><span style="color:#B3121F;">⌖</span><div><div class="contact-label">Dirección (ejemplo)</div><div class="contact-val">Av. Presidente Masaryk 214, Polanco, Ciudad de México</div></div></div>
+          <div class="contact-item"><span style="color:#B3121F;">◷</span><div><div class="contact-label">Horarios (ejemplo)</div><div class="contact-val">Mar–Jue 13:30 – 23:00 · Vie–Sáb 13:30 – 00:30 · Dom 13:30 – 21:00</div></div></div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe title="Mapa de ubicación de ejemplo para GESTIONA Steakhouse" src="https://www.openstreetmap.org/export/embed.html?bbox=-99.2035%2C19.4275%2C-99.1865%2C19.4375&layer=mapnik&marker=19.4326%2C-99.1950" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Franja carmesí y Footer -->
+  <section class="crimson-band">
+    <div class="container crimson-inner reveal">
+      <div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;opacity:0.85;">RESERVA TU EXPERIENCIA</p>
+        <h2 class="section-title" style="max-width:560px;">Tu mesa junto al fuego te espera esta noche</h2>
+      </div>
+      <button type="button" class="btn-invert open-reserve">Reservar mesa</button>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="logo"><span>GESTIONA</span></a>
+          <p style="margin-top:6px;font-size:12px;color:var(--warm-muted);">Steakhouse artesanal · Parrilla a la leña</p>
+        </div>
+        <div class="footer-links">
+          <a href="#nosotros">Nosotros</a><a href="#menu">Menú</a><a href="#pedidos">Pedidos</a>
+          <a href="#resenas">Reseñas</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2026 GESTIONA Steakhouse. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay drawer-overlay" id="cartOverlay">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Tu pedido">
+      <div class="drawer-head">
+        <h2 style="font-size:22px;">Tu pedido</h2>
+        <button type="button" id="closeCart" aria-label="Cerrar carrito" style="font-size:20px;">✕</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </div>
+  </div>
+
+  <!-- Reserve Modal -->
+  <div class="overlay modal-overlay" id="reserveOverlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Reservar mesa">
+      <div class="modal-head">
+        <div><p class="eyebrow">RESERVACIONES</p><h2 style="font-size:28px;margin-top:6px;">Reserva tu mesa</h2></div>
+        <button type="button" id="closeReserve" aria-label="Cerrar" style="font-size:20px;">✕</button>
+      </div>
+      <form id="reserveForm">
+        <div class="field"><label for="rName">Nombre completo</label><input id="rName" type="text" placeholder="Ej. Valeria Mendoza" required /></div>
+        <div class="field"><label for="rDate">Fecha</label><input id="rDate" type="date" required /></div>
+        <div class="field"><label for="rGuests">Comensales</label>
+          <select id="rGuests"><option value="2">2 personas</option><option value="4">4 personas</option><option value="6">6 personas</option><option value="8">8 personas</option></select>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:20px;">Confirmar reserva</button>
+        <p id="reserveMsg" style="margin-top:12px;font-size:13px;color:var(--verified);"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Navbar scroll & mobile menu
+    const navbar = document.getElementById("navbar");
+    const mobileMenu = document.getElementById("mobileMenu");
+    window.addEventListener("scroll", () => navbar.classList.toggle("scrolled", window.scrollY > 36), { passive: true });
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+      navbar.classList.toggle("menu-open");
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      mobileMenu.classList.remove("open"); navbar.classList.remove("menu-open");
+    }));
+
+    // Adaptive Hero Video (mobile vs desktop) + Ember Canvas Fallback
+    const heroVideo = document.getElementById("heroVideo");
+    const emberCanvas = document.getElementById("emberCanvas");
+    const mq = window.matchMedia("(max-width: 767px)");
+    let emberAnimId = 0;
+
+    function startEmbers() {
+      const ctx = emberCanvas.getContext("2d");
+      if (!ctx) return;
+      emberCanvas.style.display = "block";
+      let w = emberCanvas.clientWidth, h = emberCanvas.clientHeight;
+      emberCanvas.width = w; emberCanvas.height = h;
+      const pts = Array.from({ length: 80 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6, vy: -(0.6 + Math.random() * 1.4),
+        s: 1.2 + Math.random() * 2.5, a: 0.35 + Math.random() * 0.65,
+        d: 0.0015 + Math.random() * 0.002, hue: 8 + Math.random() * 24, w: Math.random() * 6
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.w += 0.025; p.x += p.vx + Math.sin(p.w) * 0.3; p.y += p.vy; p.a -= p.d;
+          if (p.a <= 0.02 || p.y < -10) { p.x = Math.random() * w; p.y = h + 20; p.a = 0.85; }
+          ctx.globalAlpha = Math.max(0, p.a);
+          ctx.fillStyle = `hsl(${p.hue}, 94%, 58%)`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill();
+        }
+        emberAnimId = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+    function stopEmbers() { cancelAnimationFrame(emberAnimId); emberCanvas.style.display = "none"; }
+
+    function selectHeroVideo() {
+      const saveData = navigator.connection && navigator.connection.saveData;
+      const useMobile = mq.matches || Boolean(saveData);
+      const nextSrc = useMobile ? "hero-mobile.mp4" : "hero.mp4";
+      if (heroVideo.getAttribute("src") === nextSrc) return;
+      heroVideo.classList.remove("ready");
+      heroVideo.setAttribute("poster", useMobile ? "hero-poster.jpg" : "");
+      heroVideo.setAttribute("src", nextSrc);
+      heroVideo.load();
+    }
+    startEmbers();
+    heroVideo.addEventListener("canplay", () => { heroVideo.classList.add("ready"); stopEmbers(); });
+    heroVideo.addEventListener("error", () => { heroVideo.classList.remove("ready"); startEmbers(); });
+    selectHeroVideo();
+    mq.addEventListener("change", selectHeroVideo);
+
+    // Menu data & filtering + cart
+    const CATEGORIES = ["Todas","Entradas","Hamburguesas y ensaladas","Cortes premium","Guarniciones","Postres","Cocteles y vinos"];
+    const MENU = [
+      { id:"carpaccio", name:"Carpaccio de res trufado", desc:"Láminas finas de filete, parmesano añejo, alcaparras crujientes y aceite de trufa.", price:340, cat:"Entradas", img:"images/carpaccio.jpg" },
+      { id:"tuetano", name:"Tuétano a las brasas", desc:"Hueso horneado en leña con gremolata de hierbas y pan de masa madre tostado.", price:310, cat:"Entradas", img:"images/tuetano.jpg" },
+      { id:"burger", name:"Hamburguesa Wagyu", desc:"Carne wagyu a la parrilla, queso gruyère fundido, cebolla caramelizada y brioche.", price:395, cat:"Hamburguesas y ensaladas", img:"images/burger.jpg" },
+      { id:"ensalada", name:"Cogollos a la brasa", desc:"Lechuga sellada al fuego, queso azul, nueces tostadas y reducción balsámica.", price:255, cat:"Hamburguesas y ensaladas", img:"images/ensalada.jpg" },
+      { id:"tomahawk", name:"Tomahawk a la leña", desc:"Corte prime de 900 g madurado 35 días con mantequilla de ajo rostizado y romero.", price:1680, cat:"Cortes premium", img:"images/tomahawk.jpg" },
+      { id:"ribeye", name:"Ribeye Prime 400 g", desc:"Marmoleo intenso sellado sobre brasas de encino y terminado con sal en escamas.", price:920, cat:"Cortes premium", img:"images/ribeye.jpg" },
+      { id:"picanha", name:"Picaña ahumada", desc:"Costra dorada a fuego vivo acompañada de chimichurri artesanal de la casa.", price:780, cat:"Cortes premium", img:"images/picanha.jpg" },
+      { id:"filet", name:"Filet Mignon al vino", desc:"Centro de filete tierno glaseado en reducción de cabernet y espárragos tiernos.", price:890, cat:"Cortes premium", img:"images/filet-mignon.jpg" },
+      { id:"papas", name:"Papas rústicas a la trufa", desc:"Crujientes al horno de hierro con aceite de trufa negra y parmesano rallado.", price:210, cat:"Guarniciones", img:"images/papas-trufa.jpg" },
+      { id:"esparragos", name:"Espárragos y portobello", desc:"Asados al carbón con mantequilla de hierbas frescas y limón amarillo tatemado.", price:225, cat:"Guarniciones", img:"images/esparragos.jpg" },
+      { id:"volcan", name:"Volcán de chocolate 70%", desc:"Bizcocho tibio de cacao amargo con centro fundido y helado artesanal de vainilla.", price:245, cat:"Postres", img:"images/volcan-chocolate.jpg" },
+      { id:"coctel", name:"Old Fashioned ahumado", desc:"Bourbon reserva infusionado en humo de encino, bitter aromático y piel de naranja.", price:265, cat:"Cocteles y vinos", img:"images/coctel-old-fashioned.jpg" },
+      { id:"vino", name:"Copa Cabernet Reserva", desc:"Tinto de cuerpo profundo con notas de frutos negros, cacao y barrica francesa.", price:290, cat:"Cocteles y vinos", img:"images/vino-copa.jpg" }
+    ];
+    let activeCat = "Todas";
+    const cart = [];
+
+    function renderCats() {
+      const el = document.getElementById("menuCats");
+      el.innerHTML = CATEGORIES.map((c) => `<button type="button" class="cat-btn ${c===activeCat?"active":""}" data-cat="${c}">${c}</button>`).join("");
+      el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { activeCat = b.dataset.cat; renderCats(); renderMenu(); }));
+    }
+    function renderMenu() {
+      const items = activeCat === "Todas" ? MENU : MENU.filter((m) => m.cat === activeCat);
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = items.map((m) => `
+        <article class="dish-card">
+          <div class="dish-img-wrap"><img src="${m.img}" alt="${m.name}" loading="lazy" /></div>
+          <div class="dish-body">
+            <div><h3>${m.name}</h3><p>${m.desc}</p></div>
+            <div class="dish-footer">
+              <span class="dish-price">$${m.price.toLocaleString("es-MX")}</span>
+              <button type="button" class="add-btn" data-id="${m.id}" aria-label="Agregar ${m.name}">+</button>
+            </div>
+          </div>
+        </article>`).join("");
+      grid.querySelectorAll(".add-btn").forEach((b) => b.addEventListener("click", () => {
+        const item = MENU.find((x) => x.id === b.dataset.id);
+        const ex = cart.find((x) => x.id === item.id);
+        if (ex) ex.qty++; else cart.push({ ...item, qty: 1 });
+        b.classList.add("added"); b.textContent = "✓";
+        setTimeout(() => { b.classList.remove("added"); b.textContent = "+"; }, 800);
+        updateCartUI();
+      }));
+    }
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      ["cartCountDesktop", "cartCountMobile"].forEach((id) => {
+        const badge = document.getElementById(id);
+        badge.textContent = totalQty;
+        badge.classList.toggle("has-items", totalQty > 0);
+      });
+      const body = document.getElementById("cartBody");
+      const foot = document.getElementById("cartFoot");
+      if (!cart.length) {
+        body.innerHTML = '<p style="text-align:center;color:var(--text-muted);margin-top:48px;">Tu carrito está vacío.</p>';
+        foot.innerHTML = "";
+        return;
+      }
+      body.innerHTML = cart.map((c) => `
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <img src="${c.img}" alt="${c.name}" style="width:56px;height:56px;object-fit:cover;" />
+          <div style="flex:1;"><div style="font-family:var(--font-serif);font-size:15px;">${c.name}</div>
+          <div style="font-size:12px;color:var(--crimson);font-weight:600;margin-top:4px;">${c.qty} × $${c.price.toLocaleString("es-MX")}</div></div>
+        </div>`).join("");
+      const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      foot.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span>Subtotal</span><strong>$${sub.toLocaleString("es-MX")}</strong></div><button type="button" class="btn-primary" style="width:100%;" id="checkoutBtn">Confirmar pedido (interfaz)</button>`;
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        cart.length = 0; updateCartUI();
+        body.innerHTML = '<p style="text-align:center;color:var(--verified);margin-top:48px;font-weight:500;">Pedido simulado registrado.</p>';
+      });
+    }
+    renderCats(); renderMenu(); updateCartUI();
+
+    // Modals
+    const cartOverlay = document.getElementById("cartOverlay");
+    const reserveOverlay = document.getElementById("reserveOverlay");
+    document.getElementById("openCartDesktop").onclick = () => cartOverlay.classList.add("open");
+    document.getElementById("openCartMobile").onclick = () => cartOverlay.classList.add("open");
+    document.getElementById("closeCart").onclick = () => cartOverlay.classList.remove("open");
+    document.querySelectorAll(".open-reserve").forEach((b) => b.onclick = () => reserveOverlay.classList.add("open"));
+    document.getElementById("closeReserve").onclick = () => reserveOverlay.classList.remove("open");
+    document.getElementById("reserveForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("reserveMsg").textContent = "Solicitud de reserva registrada (vista previa de interfaz).";
+    });
+    document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("newsletterEmail").value.trim();
+      const msg = document.getElementById("newsletterMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { msg.style.color = "#B3121F"; msg.textContent = "Ingresa un correo válido."; return; }
+      msg.style.color = "#54C48B"; msg.textContent = "Gracias por suscribirte al boletín de GESTIONA.";
+      document.getElementById("newsletterEmail").value = "";
+    });
+
+    // Scroll reveal & gallery curtain
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(entry.target.id === "galleryStrip" ? "open" : "visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal, #galleryStrip").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
